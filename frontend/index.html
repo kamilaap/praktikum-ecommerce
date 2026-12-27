@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoKita | Electronics Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172554;
+        }
+
+        header {
+            background: #101c3a;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .header-info {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .hero {
+            margin: 30px auto;
+            max-width: 1200px;
+            padding: 45px 40px;
+            border-radius: 18px;
+            background: linear-gradient(120deg, #14284e, #2563eb);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255,255,255,.15);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .hero-icon {
+            font-size: 85px;
+            opacity: .9;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px 50px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 35px 0 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            border: 1px solid #e8edf5;
+            transition: .25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, .09);
+        }
+
+        .product-image {
+            height: 205px;
+            background: #f4f7fc;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+        }
+
+        .category {
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .product-card h3 {
+            font-size: 16px;
+            margin: 8px 0;
+            color: #172554;
+        }
+
+        .price {
+            color: #2563eb;
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .stock {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-size: 13px;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .cart-box {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid #e8edf5;
+            position: sticky;
+            top: 20px;
+        }
+
+        .cart-box h2 {
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .cart-subtitle {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .cart-item-name {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .cart-item-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity button {
+            width: 25px;
+            height: 25px;
+            border-radius: 6px;
+            background: #eaf1ff;
+            color: #2563eb;
+        }
+
+        .remove-btn {
+            background: transparent;
+            color: #ef4444;
+            font-size: 12px;
+        }
+
+        .empty-cart {
+            color: #94a3b8;
+            font-size: 13px;
+            text-align: center;
+            padding: 25px 0;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 0;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .cart-total span:last-child {
+            color: #2563eb;
+        }
+
+        .customer-input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe2ef;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .customer-input:focus {
+            border-color: #2563eb;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 9px;
+            color: white;
+            background: #16a36a;
+            font-size: 13px;
+        }
+
+        .checkout-btn:hover {
+            background: #128457;
+        }
+
+        .checkout-btn:disabled {
+            background: #94a3b8;
+        }
+
+        .orders-section {
+            margin-top: 45px;
+        }
+
+        .orders-section h2 {
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #e8edf5;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .order-card small {
+            display: block;
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .order-total {
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .empty-orders {
+            color: #94a3b8;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+
+        footer {
+            background: #101c3a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 23px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-box {
+                position: static;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                padding: 17px 20px;
+            }
+
+            .hero {
+                margin: 20px;
+                padding: 28px 22px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 190px;
+            }
+
+            .section-heading h2 {
+                font-size: 20px;
+            }
+
+            .main-container {
+                padding: 0 15px 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Toko<span>Kita.</span></div>
+    <div class="header-info">Electronics Store | Belanja Mudah & Aman</div>
+</header>
+
+<section class="hero">
+    <div>
+        <span class="hero-label">WELCOME TO TOKOKITA</span>
+        <h1>Temukan Teknologi<br>Terbaik untukmu.</h1>
+        <p>
+            Pilihan perangkat elektronik berkualitas
+            dengan harga terbaik. Belanja sekarang!
+        </p>
+    </div>
+
+    <div class="hero-icon">🛍️</div>
+</section>
+
+<main class="main-container">
+
+    <div class="content-layout">
+
+        <section>
+            <div class="section-heading">
+                <div>
+                    <h2>Katalog Produk</h2>
+                    <p>Pilih produk favoritmu hari ini.</p>
+                </div>
+            </div>
+
+            <div id="product-list" class="product-grid">
+                Memuat produk...
+            </div>
+        </section>
+
+        <aside class="cart-box">
+            <h2>Keranjang Belanja</h2>
+            <p class="cart-subtitle">Produk yang ingin kamu beli</p>
+
+            <div id="cart-items">
+                <div class="empty-cart">
+                    Keranjang masih kosong.
+                </div>
+            </div>
+
+            <div class="cart-total">
+                <span>Total Belanja</span>
+                <span id="cart-total">Rp 0</span>
+            </div>
+
+            <input
+                type="text"
+                id="customer-name"
+                class="customer-input"
+                placeholder="Masukkan nama pembeli..."
+            >
+
+            <button
+                class="checkout-btn"
+                id="checkout-button"
+                onclick="checkout()"
+                disabled
+            >
+                Checkout Sekarang
+            </button>
+        </aside>
+
+    </div>
+
+    <section class="orders-section">
+        <h2>Riwayat Pesanan</h2>
+        <div id="order-list">
+            Memuat riwayat transaksi...
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 TokoKita E-Commerce. All Rights Reserved.</p>
+    <p style="margin-top:6px;">
+        Powered by Docker | Node.js | MySQL
+    </p>
+</footer>
+
+<script>
+
+    let products = [];
+    let cart = [];
+
+    const formatRp = (num) =>
+        'Rp ' + Number(num).toLocaleString('id-ID');
+
+    // Mengambil data produk dari API
+    async function loadProducts() {
+
+        const container = document.getElementById('product-list');
+
+        try {
+            const res = await fetch('/api/products');
+
+            if (!res.ok) {
+                throw new Error('Gagal mengambil data produk');
+            }
+
+            products = await res.json();
+
+            renderProducts();
+
+        } catch (err) {
+            container.innerHTML =
+                '<p>Gagal memuat produk. Silakan refresh halaman.</p>';
+
+            console.error(err);
+        }
+    }
+
+    // Menampilkan produk
+    function renderProducts() {
+
+        const container = document.getElementById('product-list');
+
+        container.innerHTML = products.map(p => `
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img
+                       src="${p.image_path}"
+                        alt="${p.name}"
+                        onerror="this.style.display='none'"
+                    >
+                </div>
+
+                <span class="category">${p.category}</span>
+
+                <h3>${p.name}</h3>
+
+                <div class="price">
+                    ${formatRp(p.price)}
+                </div>
+
+                <div class="stock">
+                    Stok tersedia: ${p.stock} unit
+                </div>
+
+                <button
+                    class="add-btn"
+                    ${p.stock <= 0 ? 'disabled' : ''}
+                    onclick="addToCart(${p.id})"
+                >
+                    ${p.stock > 0
+                        ? '+ Tambah ke Keranjang'
+                        : 'Stok Habis'}
+                </button>
+
+            </div>
+
+        `).join('');
+    }
+
+    // Menambahkan produk ke keranjang
+    function addToCart(id) {
+
+        const product = products.find(p => p.id === id);
+
+        if (!product || product.stock <= 0) return;
+
+        const existing = cart.find(c => c.id === id);
+
+        if (existing) {
+
+            if (existing.qty < product.stock) {
+                existing.qty++;
+            } else {
+                alert('Jumlah melebihi stok yang tersedia!');
+            }
+
+        } else {
+
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: Number(product.price),
+                qty: 1
+            });
+
+        }
+
+        renderCart();
+    }
+
+    // Mengubah jumlah produk
+    function changeQty(id, amount) {
+
+        const item = cart.find(c => c.id === id);
+        const product = products.find(p => p.id === id);
+
+        if (!item || !product) return;
+
+        const newQty = item.qty + amount;
+
+        if (newQty <= 0) {
+            cart = cart.filter(c => c.id !== id);
+        } else if (newQty <= product.stock) {
+            item.qty = newQty;
+        } else {
+            alert('Stok produk tidak mencukupi!');
+        }
+
+        renderCart();
+    }
+
+    // Menghapus produk dari keranjang
+    function removeItem(id) {
+
+        cart = cart.filter(c => c.id !== id);
+
+        renderCart();
+    }
+
+    // Menampilkan keranjang
+    function renderCart() {
+
+        const box = document.getElementById('cart-items');
+        const checkoutButton =
+            document.getElementById('checkout-button');
+
+        if (cart.length === 0) {
+
+            box.innerHTML = `
+                <div class="empty-cart">
+                    Keranjang masih kosong.
+                </div>
+            `;
+
+            document.getElementById('cart-total').innerText = 'Rp 0';
+
+            checkoutButton.disabled = true;
+
+            return;
+        }
+
+        let total = 0;
+
+        box.innerHTML = cart.map(item => {
+
+            total += item.price * item.qty;
+
+            return `
+                <div class="cart-item">
+
+                    <div class="cart-item-name">
+                        ${item.name}
+                    </div>
+
+                    <div class="cart-item-bottom">
+
+                        <div class="quantity">
+
+                            <button onclick="changeQty(${item.id}, -1)">
+                                -
+                            </button>
+
+                            <span>${item.qty}</span>
+
+                            <button onclick="changeQty(${item.id}, 1)">
+                                +
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="remove-btn"
+                            onclick="removeItem(${item.id})"
+                        >
+                            Hapus
+                        </button>
+
+                    </div>
+
+                    <div style="font-size:12px; margin-top:8px;">
+                        ${formatRp(item.price * item.qty)}
+                    </div>
+
+                </div>
+            `;
+
+        }).join('');
+
+        document.getElementById('cart-total').innerText =
+            formatRp(total);
+
+        checkoutButton.disabled = false;
+    }
+
+    // Proses checkout
+    async function checkout() {
+
+        const customer_name =
+            document.getElementById('customer-name').value.trim();
+
+        if (!customer_name || cart.length === 0) {
+            alert('Masukkan nama pembeli dan pilih produk!');
+            return;
+        }
+
+        const checkoutButton =
+            document.getElementById('checkout-button');
+
+        checkoutButton.disabled = true;
+
+        try {
+
+            const res = await fetch('/api/orders', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+                    customer_name,
+                    cart
+                })
+
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+
+                alert(
+                    `Pesanan berhasil dibuat! ID Pesanan: #${data.order_id}`
+                );
+
+                cart = [];
+
+                document.getElementById('customer-name').value = '';
+
+                renderCart();
+
+                await loadProducts();
+
+                await loadOrders();
+
+            } else {
+
+                alert('Gagal checkout: ' + data.error);
+
+            }
+
+        } catch (err) {
+
+            alert('Terjadi kesalahan saat checkout.');
+
+            console.error(err);
+
+        } finally {
+
+            checkoutButton.disabled = cart.length === 0;
+
+        }
+    }
+
+    // Menampilkan riwayat pesanan
+    async function loadOrders() {
+
+        const box = document.getElementById('order-list');
+
+        try {
+
+            const res = await fetch('/api/orders');
+
+            if (!res.ok) {
+                throw new Error('Gagal mengambil riwayat pesanan');
+            }
+
+            const orders = await res.json();
+
+            box.innerHTML = orders.length
+
+                ? orders.map(o => `
+
+                    <div class="order-card">
+
+                        <div>
+                            <strong>
+                                Pesanan #${o.id} - ${o.customer_name}
+                            </strong>
+
+                            <small>
+                                ${o.items_summary}
+                            </small>
+
+                            <small>
+                                ${new Date(o.created_at).toLocaleString('id-ID')}
+                            </small>
+                        </div>
+
+                        <div class="order-total">
+                            ${formatRp(o.total_amount)}
+                        </div>
+
+                    </div>
+
+                `).join('')
+
+                : `
+                    <div class="empty-orders">
+                        Belum ada pesanan.
+                    </div>
+                `;
+
+        } catch (err) {
+
+            box.innerHTML = 'Gagal memuat riwayat pesanan.';
+
+            console.error(err);
+
+        }
+    }
+
+    // Menjalankan fungsi saat halaman dibuka
+    loadProducts();
+    loadOrders();
+
+</script>
+
+</body>
+</html>

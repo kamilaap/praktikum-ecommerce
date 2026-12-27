@@ -1,0 +1,46 @@
+
+services:
+  database:
+    image: mysql:8.0
+    container_name: ecommerce-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rahasia123
+      MYSQL_DATABASE: ecommerce_db
+    volumes:
+      - mysql_ecommerce_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - ecommerce-net
+
+  backend:
+    build: ./backend
+    container_name: ecommerce-api
+    restart: always
+    environment:
+      DB_HOST: database
+      DB_USER: root
+      DB_PASSWORD: rahasia123
+      DB_NAME: ecommerce_db
+    depends_on:
+      - database
+    networks:
+      - ecommerce-net
+
+  frontend:
+    build: ./frontend
+    container_name: ecommerce-web
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - ecommerce-net
+
+volumes:
+  mysql_ecommerce_data:
+
+networks:
+  ecommerce-net:
+    driver: bridge
